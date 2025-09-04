@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jatin</title>
+</head>
+<body>
+    <h1>Hello world </h1>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jatin | Astronomical Portfolio</title>
+  <style>
+    /* ====== Cosmic Variables ====== */
+    :root{
+      --bg-deep: #02030a;     /* deep space */
+      --bg-mid:  #050a1a;     /* far nebula blue */
+      --bg-top:  #0b0f25;     /* night-sky tint */
+      --accent:  #68d5ff;     /* ion blue */
+      --accent-2:#e0b3ff;     /* nebula violet */
+      --glow:    #92f2ff;     /* electric glow */
+      --text:    #e6e8ef;     /* star white */
+      --muted:   #aab2cf;     /* soft starlight */
+      --card:    rgba(255,255,255,0.05);
+      --border:  rgba(255,255,255,0.12);
+      --ring:    rgba(120,200,255,0.35);
+      --ring-2:  rgba(230,180,255,0.25);
+    }
+
+    /* ====== Global Reset ====== */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0; color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 800px at 50% -200px, var(--bg-top), transparent 60%),
+        radial-gradient(900px 600px at 80% 120%, #0a0a18, transparent 60%),
+        linear-gradient(180deg, var(--bg-mid), var(--bg-deep));
+      overflow-x: hidden;
+    }
+
+    /* ====== Starfield (pure CSS, layered) ====== */
+    .starfield, .starfield::before, .starfield::after{
+      position: fixed; inset: -50vh -50vw; pointer-events: none; z-index: -2;
+      background-repeat: repeat;
+      background-size: 700px 700px, 900px 900px, 1100px 1100px;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.9) 50%, transparent 51%),
+        radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,.7) 50%, transparent 51%),
+        radial-gradient(1px 1px at 80% 70%, rgba(255,255,255,.6) 50%, transparent 51%);
+      animation: drift 120s linear infinite;
+      opacity: .8;
+    }
+    .starfield::before{
+      content: "";
+      background-size: 500px 500px, 800px 800px, 1000px 1000px;
+      filter: blur(.4px);
+      animation-duration: 160s; opacity: .65;
+    }
+    .starfield::after{
+      content: ""; background-size: 1000px 1000px, 1200px 1200px, 1500px 1500px;
+      filter: blur(1px); animation-duration: 220s; opacity: .5;
+    }
+    @keyframes drift { to { transform: translate3d(0, 0, 0) rotate(360deg); } }
+
+    /* ====== Milky Way Band ====== */
+    .milkyway{
+      position: fixed; inset: -30vh -10vw auto -10vw; height: 60vh; z-index: -1;
+      transform: rotate(-18deg);
+      background: 
+        radial-gradient(ellipse at 40% 50%, rgba(255, 255, 255, 0.13), transparent 60%),
+        radial-gradient(ellipse at 60% 55%, rgba(212, 255, 156, 0.12), transparent 65%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 220, 225, 0.1), transparent 70%);
+      filter: blur(22px) contrast(110%);
+      opacity: .55;
+    }
+    .milkyway::after{
+      content:""; position:absolute; inset:0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 6px);
+      mix-blend-mode: screen; opacity:.3;
+      filter: blur(10px);
+    }
+
+    /* ====== Top Navigation ====== */
+    header{
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(8,12,26,.75), rgba(8,12,26,.35));
+      border-bottom: 1px solid var(--border);
+    }
+    .container{ width: min(1100px, 92vw); margin: 0 auto; }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+    .brand{ font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+    .brand .dot{ color: var(--accent); }
+    nav a{ color: var(--text); text-decoration: none; margin-left: 18px; padding:8px 12px; border-radius: 999px; border: 1px solid transparent; }
+    nav a:hover{ border-color: var(--border); box-shadow: 0 0 0 3px rgba(102,204,255,.12) inset; }
+
+    /* ====== Sections ====== */
+    section{ padding: 80px 0; scroll-margin-top: 72px; }
+    h1,h2{ line-height:1.2; margin:0 0 12px; }
+    h1{ font-size: clamp(2.2rem, 4vw, 3.2rem); }
+    h2{ font-size: clamp(1.6rem, 3vw, 2rem); opacity:.95; }
+    p{ margin: 0 0 12px; color: var(--muted); }
+
+    /* ====== Hero with Black Hole ====== */
+    .hero{ display:grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items:center; min-height: 70vh; }
+    .tag{ display:inline-block; font-size:.85rem; letter-spacing:.5px; text-transform: uppercase; padding:6px 10px; border:1px solid var(--border); border-radius:999px; color: var(--muted); }
+    .title{ font-weight: 900; }
+    .highlight{ background: radial-gradient(100% 200% at 0% 50%, rgba(104,213,255,.22), rgba(224,179,255,.14)); padding: 0 .25em; border-radius: .5rem; box-decoration-break: clone; }
+    .lead{ font-size: 1.05rem; }
+
+    .hole-wrap{ position: relative; aspect-ratio: 1 / 1; max-width: 420px; margin: 0 auto; }
+    .black-hole{
+      position:absolute; inset:0; border-radius:50%;
+      background:
+        radial-gradient(closest-side, #000 45%, rgba(0,0,0,0) 46%), /* event horizon */
+        radial-gradient(closest-side, rgba(10,10,18,1) 0 55%, rgba(10,10,18,0) 58%), /* shadow */
+        radial-gradient(closest-side, rgba(146,242,255,.12) 0 70%, rgba(146,242,255,0) 72%);
+      box-shadow:
+        0 0 60px 10px rgba(146,242,255,.08) inset,
+        0 0 120px 30px rgba(224,179,255,.06) inset,
+        0 0 80px 10px rgba(0,0,0,.9);
+      overflow: visible;
+    }
+    /* Accretion disk */
+    .black-hole::before{
+      content:""; position:absolute; inset:-8% -14%; border-radius:50%;
+      background: conic-gradient(from 0deg,
+        rgba(255,255,255,.0) 0deg 20deg,
+        rgba(255,230,180,.35) 60deg,
+        rgba(255,200,120,.55) 100deg,
+        rgba(255,255,255,.0) 140deg 220deg,
+        rgba(120,200,255,.5) 260deg,
+        rgba(180,220,255,.35) 300deg,
+        rgba(255,255,255,.0) 340deg 360deg
+      );
+      filter: blur(1px) brightness(1.05);
+      box-shadow: 0 0 24px 8px var(--ring) inset, 0 0 80px 16px var(--ring-2) inset;
+      animation: spin 28s linear infinite;
+      mix-blend-mode: screen;
+    }
+    /* Relativistic lensing ring */
+    .black-hole::after{
+      content:""; position:absolute; inset:4% 4%; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(255,255,255,.0) 60%, rgba(146,242,255,.25) 62%, rgba(224,179,255,.12) 66%, rgba(255,255,255,0) 68%);
+      filter: blur(.6px);
+      animation: pulse 5.5s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100%{ opacity:.45 } 50%{ opacity:.8 } }
+
+    /* ====== Cards ====== */
+    .grid{ display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card{ background: var(--card); border:1px solid var(--border); border-radius: 18px; padding:18px; backdrop-filter: blur(4px); }
+    .card h3{ margin: 4px 0 6px; font-size: 1.1rem; }
+    .chip{ display:inline-block; font-size:.8rem; padding:4px 8px; border-radius:999px; border:1px solid var(--border); margin:4px 6px 0 0; color: var(--muted); }
+
+    /* ====== Details (no JS) ====== */
+    details{ border:1px solid var(--border); border-radius:14px; padding:10px 12px; background: rgba(255,255,255,.03); }
+    details + details{ margin-top: 10px; }
+    summary{ cursor: pointer; font-weight:600; }
+
+    /* ====== Footer ====== */
+    footer{ padding: 40px 0 60px; color: var(--muted); text-align:center; border-top: 1px solid var(--border); background: linear-gradient(180deg, rgba(8,12,26,.25), rgba(8,12,26,.5)); }
+
+    /* ====== Responsive tweaks ====== */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; text-align:center; }
+      nav a{ margin-left: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient cosmos -->
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="milkyway" aria-hidden="true"></div>
+
+  <!-- ====== Header/Nav ====== -->
+  <header>
+    <div class="container nav">
+      <div class="brand">Jatin<span class="dot">•</span>Portfolio</div>
+      <nav aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ====== Hero ====== -->
+    <section id="home" class="hero">
+      <div>
+        <span class="tag">B.Tech • Software Engineer (aspiring)</span>
+        <h1 class="title">Hey, I'm <span class="highlight">Jatin</span> — crafting robust, elegant software while orbiting ideas around curiosity.</h1>
+        <p class="lead">I'm a B.Tech student at Amity University, aiming to become a software engineer. I focus on clean code, performance, and delightful user experiences — from algorithms to UI polish.</p>
+        <p class="lead">This portfolio is built with <strong>HTML + CSS only</strong>, with a cosmic theme inspired by the Milky Way and a black hole. No external links, images, or libraries.</p>
+      </div>
+      <div class="hole-wrap" aria-hidden="true">
+        <div class="black-hole"></div>
+      </div>
+    </section>
+
+    <!-- ====== About ====== -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I'm an enthusiastic problem-solver who enjoys transforming complex requirements into simple, scalable solutions. Beyond coursework, I experiment with UI micro-interactions and CSS-only effects, like the one powering this page's galaxy and black hole.</p>
+      <p>When I'm not coding, I explore concepts in systems design, read about physics, and sketch ideas for future side projects.</p>
+      <details>
+        <summary>More about my interests</summary>
+        <p>I like exploring data structures & algorithms, optimization techniques, and accessibility-first design. Recently, I've been practicing layout systems (Grid/Flexbox) and component-driven thinking.</p>
+      </details>
+    </section>
+
+    <!-- ====== Skills ====== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Core</h3>
+          <p>C, C++, Java, Python</p>
+          <div class="chips">
+            <span class="chip">DSA</span>
+            <span class="chip">OOP</span>
+            <span class="chip">Debugging</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Web</h3>
+          <p>HTML, CSS (Grid/Flexbox, Animations)</p>
+          <div class="chips">
+            <span class="chip">Responsive</span>
+            <span class="chip">Accessibility</span>
+            <span class="chip">Performance</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Tools</h3>
+          <p>Git, VS Code, Linux basics</p>
+          <div class="chips">
+            <span class="chip">CLI</span>
+            <span class="chip">Code Review</span>
+            <span class="chip">Testing</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Soft Skills</h3>
+          <p>Teamwork, communication, documentation</p>
+          <div class="chips">
+            <span class="chip">Ownership</span>
+            <span class="chip">Curiosity</span>
+            <span class="chip">Time Mgmt</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== Projects ====== -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Cosmic Portfolio (this site)</h3>
+          <p>Single-file portfolio with a CSS-only starfield, Milky Way band, and animated black hole accretion disk. No external images or scripts.</p>
+          <details>
+            <summary>What I learned</summary>
+            <p>Advanced CSS gradients, conic/radial layering, blend modes, and accessible, responsive layout without JavaScript.</p>
+          </details>
+        </article>
+        <article class="card">
+          <h3>Algorithm Visual Notes</h3>
+          <p>Study notes where I explain classic algorithms and their time/space trade-offs, using semantic HTML and CSS diagrams.</p>
+          <details>
+            <summary>Highlights</summary>
+            <p>Focused on clarity and maintainability. Built purely with HTML/CSS, emphasizing readability and structure.</p>
+          </details>
+        </article>
+        <article class="card">
+          <h3>UI Micro-Interactions</h3>
+          <p>A collection of small components (buttons, cards, loaders) exploring motion and feedback using only CSS keyframes.</p>
+          <details>
+            <summary>Highlights</summary>
+            <p>Practiced balance between aesthetics and performance, keeping animations smooth and subtle.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== Contact ====== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Want to collaborate or just say hi? Since there are no external links, use this section to note down my details when we meet or connect later:</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Details</h3>
+          <p><strong>Name:</strong> Jatin</p>
+          <p><strong>Role:</strong> B.Tech Student, Amity University</p>
+          <p><strong>Aim:</strong> Software Engineer</p>
+        </article>
+        <article class="card">
+          <h3>Availability</h3>
+          <p>Open to internships, open-source contributions, and project collaborations.</p>
+          <details>
+            <summary>How I work</summary>
+            <p>I value clear goals, steady communication, and incremental delivery. I document decisions and prefer readable code over clever hacks.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year">2025</span> Jatin — Built with pure HTML & CSS • Cosmic vibes only</p>
+    </div>
+  </footer>
+
+  <!-- No external scripts: tiny inline to set year is avoided to keep it 100% HTML/CSS only. Update the year manually if needed. -->
+</body>
+</html>
+
+
